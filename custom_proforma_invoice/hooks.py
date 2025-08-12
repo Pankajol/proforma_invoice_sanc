@@ -138,12 +138,21 @@ app_license = "mit"
 # Hook on document methods and events
 
 # doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
+#     "Proforma Invoice": {
+#         "validate": "custom_proforma_invoice.custom_proforma_invoice.validations.proforma_invoice.validate"
+
+#     }
 # }
+
+# JS overrides — will replace the standard ERPNext Doctype JS
+doctype_js = {
+    "Proforma Invoice": "public/js/proforma_invoice.js",
+    "Sales Order": "public/js/sales_order.js"
+}
+
+override_doctype_class = {
+    "Proforma Invoice": "custom_proforma_invoice.overrides.proforma_invoice.ProformaInvoice"
+}
 
 # Scheduled Tasks
 # ---------------
